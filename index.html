@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía del Docente - AGRO-SYNC</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+    
+    .container {
+      min-height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+    
+    .section-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #10b981;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .icon-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 12px;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    th {
+      background: #10b981;
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover {
+      background: #f0fdf4;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0.25rem;
+    }
+    
+    .badge-primary {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .badge-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .badge-purple {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    
+    .nav-menu {
+      position: sticky;
+      top: 20px;
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+    }
+    
+    .nav-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: #374151;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .nav-menu a:hover {
+      background: #f0fdf4;
+      color: #10b981;
+      padding-left: 1.5rem;
+    }
+    
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid #f59e0b;
+      margin: 1.5rem 0;
+    }
+    
+    .tool-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      margin: 1rem 0;
+      transition: all 0.3s;
+    }
+    
+    .tool-card:hover {
+      border-color: #10b981;
+      transform: scale(1.02);
+    }
+    
+    .footer {
+      background: #1f2937;
+      color: #d1d5db;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    
+    ul.custom-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    ul.custom-list li {
+      padding-left: 2rem;
+      position: relative;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+    
+    /* Using a standard checkmark emoji for compatibility */
+    ul.custom-list li:before {
+      content: "✔️"; 
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Hero Section -->
+    <div class="hero">
+     <div class="text-center">
+      <h1 class="text-5xl font-bold mb-3" id="mainTitle">📚 GUÍA PARA EL DOCENTE</h1>
+      <h2 class="text-2xl mb-4" id="subtitle">Implementación del Recurso Didáctico AGRO-SYNC</h2>
+      <p class="text-lg opacity-90" id="introText">Este Recurso Didáctico digital ha sido diseñado para maximizar la efectividad pedagógica en la integración curricular de comunicación y tecnología en el sector agropecuario.</p>
+     </div>
+    </div><!-- Navigation Menu -->
+    <nav class="nav-menu">
+     <h3 class="text-xl font-bold mb-3" style="color: #1f2937;">📋 Índice de Contenidos</h3><a href="#proposito">1. Propósito y Alcance</a> <a href="#estrategia">2. Estrategia Central: Cómo Aplicar</a> <a href="#evaluacion">3. Evaluación y Recursos Digitales</a> <a href="#objetivo">4. Objetivo Educativo del Recurso</a>
+    </nav><!-- Section 1: Propósito -->
+    <section id="proposito" class="section-card">
+     <div class="icon-box">
+      🎯
+     </div>
+     <h2 class="text-3xl font-bold mb-4" style="color: #1f2937;">1. Propósito y Alcance del Recurso</h2>
+     <p class="text-lg mb-4" style="color: #4b5563;">El objetivo principal es <strong>fortalecer las competencias comunicativas y tecnológicas</strong> de los estudiantes mediante el estudio del memorando formal y el diseño de soluciones con brazos robóticos para el entorno agropecuario.</p>
+     <h3 class="text-2xl font-semibold mt-6 mb-4" style="color: #374151;">Competencias a Desarrollar</h3>
+     <div class="table-container">
+      <table>
+      <thead>
+       <tr>
+        <th>Competencia</th>
+        <th>Descripción</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><strong>📝 Comunicación Escrita Formal</strong></td>
+        <td>Dominio de la estructura, función y redacción de memorandos para la administración de instrucciones y avisos agropecuarios.</td>
+       </tr>
+       <tr>
+        <td><strong>🤖 Pensamiento Tecnológico</strong></td>
+        <td>Comprensión de partes, funcionamiento y aplicación de sistemas robóticos para la automatización de tareas agrícolas y ganaderas.</td>
+       </tr>
+       <tr>
+        <td><strong>💡 Diseño y Prototipado</strong></td>
+        <td>Habilidad para diseñar soluciones prácticas (bocetos y prototipos funcionales) a problemas de producción en contextos rurales.</td>
+       </tr>
+       <tr>
+        <td><strong>👥 Colaboración y Ética</strong></td>
+        <td>Planificación y ejecución de proyectos grupales, incluyendo la reflexión sobre las implicaciones éticas del uso de tecnología en el campo.</td>
+       </tr>
+      </tbody>
+      </table>
+     </div>
+    </section><!-- Section 2: Estrategia -->
+    <section id="estrategia" class="section-card">
+     <div class="icon-box">
+      🚀
+     </div>
+     <h2 class="text-3xl font-bold mb-4" style="color: #1f2937;">2. Estrategia Central: Cómo Utilizar el Recurso en el Aula</h2>
+     <p class="text-lg mb-4" style="color: #4b5563;">La metodología recomendada es el **Aprendizaje Basado en Proyectos (ABP)**, estructurando la clase en torno al **Proyecto Integrador: "Tecnología y Comunicación para el Agro"**, dividido en tres fases didácticas clave.</p>
+     <div class="highlight-box">
+      <h4 class="text-xl font-bold mb-2" style="color: #92400e;">💡 Guía de Implementación por Fases</h4>
+      <p style="color: #78350f;">A continuación, se detalla cómo guiar a los estudiantes en cada módulo, vinculando la teoría con la práctica.</p>
+     </div>
+     <div class="table-container">
+      <table>
+      <thead>
+       <tr>
+        <th>Fase</th>
+        <th>Enfoque Didáctico (El *Cómo* Enseñar)</th>
+        <th>Actividades Clave (Según PDF)</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><span class="badge badge-primary">Fase I: Comunicación (Unidad 1)</span></td>
+        <td>El docente debe iniciar con la **teoría** del memorando. Luego, guiar la **práctica de redacción** usando la plantilla digital provista. El cierre debe ser un **Juego de Roles** (simulación de oficina agropecuaria) para aplicar la comunicación formal.</td>
+        <td>
+            <ul class="list-disc ml-4 text-sm font-normal">
+                <li>Análisis de ejemplos reales de memorandos agropecuarios.</li>
+                <li>Redacción de un memorando para instrucciones agrícolas (riego, vacunación).</li>
+                <li>Juego de roles: simulación de emisión y respuesta de documentos formales.</li>
+            </ul>
+        </td>
+       </tr>
+       <tr>
+        <td><span class="badge badge-success">Fase II: Tecnología (Unidad 2)</span></td>
+        <td>Tras la introducción de la **teoría robótica**, el foco se traslada al **diseño grupal**. Los estudiantes deben observar videos y, en equipos, crear un **boceto y prototipo funcional** con materiales reciclables, justificando su diseño y materiales.</td>
+        <td>
+            <ul class="list-disc ml-4 text-sm font-normal">
+                <li>Observación de videos sobre brazos robóticos en agricultura.</li>
+                <li>Diseño de boceto con partes etiquetadas (articulaciones, sensores, etc.).</li>
+                <li>Construcción del **prototipo funcional** y redacción de la ficha técnica.</li>
+            </ul>
+        </td>
+       </tr>
+       <tr>
+        <td><span class="badge badge-warning">Fase III: Integración</span></td>
+        <td>Esta fase culmina el proyecto. Los estudiantes deben **integrar** el conocimiento: el prototipo resuelve un problema; el memorando lo comunica. La **Presentación oral** debe demostrar ambas competencias (técnica y formal).</td>
+        <td>
+            <ul class="list-disc ml-4 text-sm font-normal">
+                <li>Preparación de la **presentación oral** del prototipo.</li>
+                <li>Redacción del **memorando final** para informar a la dirección sobre la implementación del brazo robótico.</li>
+                <li>Debate ético sobre los límites de la tecnología en el manejo animal.</li>
+            </ul>
+        </td>
+       </tr>
+      </tbody>
+      </table>
+     </div>
+    </section><!-- Section 3: Evaluación -->
+    <section id="evaluacion" class="section-card">
+     <div class="icon-box">
+      ⭐
+     </div>
+     <h2 class="text-3xl font-bold mb-4" style="color: #1f2937;">3. Evaluación y Recursos Digitales: Aplicación Práctica</h2>
+     <h3 class="text-2xl font-semibold mt-4 mb-3" style="color: #374151;">🛠️ Uso de Recursos Digitales en la Clase</h3>
+     <p class="text-lg mb-3" style="color: #4b5563;">Integre los siguientes recursos digitales del módulo para optimizar la enseñanza y el aprendizaje activo:</p>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="tool-card text-center">
+      <div class="text-4xl mb-2">
+       🎨
+      </div>
+      <h4 class="font-bold text-lg mb-2" style="color: #1f2937;">Diseño Gráfico (Canva / Word)</h4>
+      <p style="color: #6b7280;">Utilice las plantillas para guiar a los estudiantes en la creación de **documentos formales** (memorandos) y **recursos visuales** (infografías).</p>
+      </div>
+      <div class="tool-card text-center">
+      <div class="text-4xl mb-2">
+       📝
+      </div>
+      <h4 class="font-bold text-lg mb-2" style="color: #1f2937;">Evaluaciones Digitales</h4>
+      <p style="color: #6b7280;">Aplique los **"Talleres Evaluativos"** (autocalificables) al final de cada unidad para la evaluación diagnóstica o sumativa de conceptos clave.</p>
+      </div>
+      <div class="tool-card text-center">
+      <div class="text-4xl mb-2">
+       🎮
+      </div>
+      <h4 class="font-bold text-lg mb-2" style="color: #1f2937;">Juegos Interactivos y Simulación</h4>
+      <p style="color: #6b7280;">Use los juegos **"Memorando Loco"** (Unidad 1) y **"Fábrica de Robots"** (Unidad 2) como actividad lúdica para reforzar la estructura y la lógica de ensamble respectivamente.</p>
+      </div>
+     </div>
+     <h3 class="text-2xl font-semibold mt-6 mb-3" style="color: #374151;">📊 Aplicación de la Rúbrica para la Evaluación</h3>
+     <p class="text-lg mb-3" style="color: #4b5563;">La evaluación debe ser constante (diagnóstica, formativa y sumativa). Use los instrumentos provistos para:</p>
+     <ul class="custom-list">
+      <li>**Lista de Cotejo:** Para la evaluación formativa del proceso de planificación (boceto inicial, selección de materiales).</li>
+      <li>**Rúbrica de Redacción del Memorando:** Evalúa la claridad y estructura del entregable de la **Unidad 1**.</li>
+      <li>**Rúbrica de Prototipo Robótico:** Evalúa el diseño funcional, la creatividad y la **conciencia ética** (protección animal) del entregable de la **Unidad 2**.</li>
+      <li>**Evaluación Sumativa Final:** Se aplica a la presentación integral de la Fase III, donde se revisa la coherencia entre el memorando y el prototipo.</li>
+     </ul>
+     <div class="highlight-box mt-6">
+      <h4 class="text-xl font-bold mb-2" style="color: #92400e;">💡 Recomendación Final</h4>
+      <p style="color: #78350f;">El enfoque principal es la aplicación práctica: haga que los estudiantes vean el memorando como una **herramienta funcional** para la administración agropecuaria y la robótica como una **solución ética** para el aumento de la productividad.</p>
+     </div>
+    </section><!-- Section 4: Objetivo Educativo -->
+    <section id="objetivo" class="section-card">
+     <div class="icon-box">
+      🎓
+     </div>
+     <h2 class="text-3xl font-bold mb-4" style="color: #1f2937;">4. Objetivo Educativo del Recurso</h2>
+     <div class="highlight-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-left: 4px solid #3b82f6;">
+      <p class="text-xl font-semibold mb-4" style="color: #1e3a8a;">"Fortalecer las competencias comunicativas y tecnológicas para el diseño y la información eficiente de soluciones de automatización en el entorno agropecuario."</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+      <div class="tool-card" style="border-color: #10b981; border-width: 2px;">
+      <div class="text-center">
+       <div class="text-5xl mb-3">
+        💪
+       </div>
+       <h4 class="font-bold text-xl mb-2" style="color: #1f2937;">ACCIÓN</h4>
+       <p class="text-lg font-semibold" style="color: #059669;">Fortalecer</p>
+      </div>
+      </div>
+      <div class="tool-card" style="border-color: #3b82f6; border-width: 2px;">
+      <div class="text-center">
+       <div class="text-5xl mb-3">
+        🎯
+       </div>
+       <h4 class="font-bold text-xl mb-2" style="color: #1f2937;">OBJETO</h4>
+       <p class="text-lg font-semibold" style="color: #2563eb;">Competencias comunicativas y tecnológicas</p>
+      </div>
+      </div>
+      <div class="tool-card" style="border-color: #f59e0b; border-width: 2px;">
+      <div class="text-center">
+       <div class="text-5xl mb-3">
+        🚀
+       </div>
+       <h4 class="font-bold text-xl mb-2" style="color: #1f2937;">FINALIDAD</h4>
+       <p class="text-lg font-semibold" style="color: #d97706;">Diseño e información eficiente</p>
+      </div>
+      </div>
+     </div>
+    </section><!-- Call to Action Button -->
+    <div class="text-center mb-8" style="padding: 3rem 0;"><a href="https://juegostecnologia.my.canva.site/copia-de-sitio-web-para-crear-recursos-did-cticos-profesionales" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 2rem 4rem; font-size: 1.75rem; font-weight: bold; border-radius: 50px; text-decoration: none; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4); transition: all 0.4s ease; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-8px) scale(1.05)'; this.style.boxShadow='0 15px 50px rgba(16, 185, 129, 0.6)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 10px 40px rgba(16, 185, 129, 0.4)';"> 🚀 EXPLORAR RECURSO COMPLETO 🌱 </a>
+    <p style="margin-top: 1.5rem; font-size: 1.1rem; color: #6b7280; font-weight: 500;">Accede a las unidades didácticas, actividades y material complementario</p>
+    </div><!-- Footer -->
+    <footer class="footer">
+     <h3 class="text-2xl font-bold mb-2" id="footerTitle">🌱 AGRO-SYNC</h3>
+     <p class="text-lg" id="footerText">Integrando Comunicación y Tecnología para el Desarrollo Agropecuario</p>
+     <p class="mt-4 text-sm opacity-75">Recurso Didáctico Digital para Educación Agropecuaria</p>
+    </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "📚 GUÍA PARA EL DOCENTE",
+      subtitle: "Implementación del Recurso Didáctico AGRO-SYNC",
+      intro_text: "Este Recurso Didáctico digital ha sido diseñado para maximizar la efectividad pedagógica en la integración curricular de comunicación y tecnología en el sector agropecuario.",
+      footer_text: "Integrando Comunicación y Tecnología para el Desarrollo Agropecuario",
+      background_color: "#f0fdf4",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_color: "#10b981",
+      accent_color: "#3b82f6",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const customFont = config.font_family || defaultConfig.font_family;
+          const baseFontStack = 'Inter, Segoe UI, system-ui, sans-serif';
+          const baseSize = config.font_size || defaultConfig.font_size;
+          const backgroundColor = config.background_color || defaultConfig.background_color;
+          const surfaceColor = config.surface_color || defaultConfig.surface_color;
+          const textColor = config.text_color || defaultConfig.text_color;
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const accentColor = config.accent_color || defaultConfig.accent_color;
+          
+          document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+          document.body.style.background = backgroundColor;
+          
+          const cards = document.querySelectorAll('.section-card, .nav-menu, .tool-card');
+          cards.forEach(card => card.style.background = surfaceColor);
+          
+          document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+          document.getElementById('mainTitle').style.fontSize = `${baseSize * 2.5}px`;
+          
+          document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+          document.getElementById('subtitle').style.fontSize = `${baseSize * 1.5}px`;
+          
+          document.getElementById('introText').textContent = config.intro_text || defaultConfig.intro_text;
+          document.getElementById('introText').style.fontSize = `${baseSize * 1.125}px`;
+          
+          document.getElementById('footerText').textContent = config.footer_text || defaultConfig.footer_text;
+          document.getElementById('footerText').style.fontSize = `${baseSize * 1.125}px`;
+          
+          const allText = document.querySelectorAll('h2, h3, h4, p, td, th, li, a');
+          allText.forEach(el => {
+            if (!el.closest('.hero') && !el.closest('.footer')) {
+              el.style.color = textColor;
+            }
+          });
+          
+          const headings = document.querySelectorAll('h2');
+          headings.forEach(h => h.style.fontSize = `${baseSize * 1.875}px`);
+          
+          const h3s = document.querySelectorAll('h3');
+          h3s.forEach(h => h.style.fontSize = `${baseSize * 1.5}px`);
+          
+          const tableHeaders = document.querySelectorAll('th');
+          tableHeaders.forEach(th => {
+            th.style.background = primaryColor;
+            th.style.fontSize = `${baseSize}px`;
+          });
+          
+          const iconBoxes = document.querySelectorAll('.icon-box');
+          iconBoxes.forEach(box => {
+            box.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${accentColor} 100%)`;
+          });
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                window.elementSdk.config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                window.elementSdk.config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                window.elementSdk.config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                window.elementSdk.config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                window.elementSdk.config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              window.elementSdk.config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              window.elementSdk.config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["intro_text", config.intro_text || defaultConfig.intro_text],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+  </script>
+ </body>
+</html>
